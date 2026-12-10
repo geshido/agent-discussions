@@ -6,14 +6,25 @@ Keep review threads and other discussions in the working directory where you han
 
 ## Install
 
-You need Node.js 22.19 or later on the machine that holds the working directory. Node must be on the PATH used by the agent and Herdr. The shared store uses Node built-ins. The Herdr mod launches the CLI through a POSIX shell and has been verified on macOS.
+Use Node.js 22.20 or later for the `npx skills` installer. The shared CLI runs on Node.js 22.19 or later. Node must be on the PATH used by the agent and Herdr. The Herdr mod launches the CLI through a POSIX shell and has been verified on macOS.
 
-From this repository, copy the whole skill to your user skills directory. The following commands assume a fresh install.
+Install the skill globally for your agent.
 
 ```sh
-mkdir -p "$HOME/.agents/skills"
-cp -R skills/discussions "$HOME/.agents/skills/"
+# Codex
+npx skills add geshido/agent-discussions --skill discussions --global --agent codex
+
+# Pi
+npx skills add geshido/agent-discussions --skill discussions --global --agent pi
 ```
+
+To update the installed skill and its bundled CLI scripts, run the following command.
+
+```sh
+npx skills update --global discussions
+```
+
+Use a repository checkout or release archive to install or update the optional Herdr mod and Pi extension.
 
 - **Codex** discovers the skill in a new session. To open Codex forks from Herdr, put `codex` on PATH. The mod uses Codex App Server to create or locate a fork and opens it in a pane.
 - **Herdr** needs the mod and four blocks in a personal copy of your layout. Follow the [layout guide](docs/herdr-layout.md). Tested with Herdr App 0.1.21.
