@@ -5,9 +5,9 @@ description: Keep discussion topics for a pull request, channel, thread or other
 
 # Discussions
 
-Store topics and observation progress in `./discussions/<object-slug>/` in the working directory. Read the [state contract and CLI reference](references/state.md) for the commands and import payload.
+Store topics and observation progress in `discussions/<object-slug>/` under the directory where the base agent session started. Use that directory for every `discussions` command, even when running project commands elsewhere. For an existing observation handed over from another session, use its recorded state directory. Read the [state contract and CLI reference](references/state.md) for the commands and import payload.
 
-1. Choose the working directory, a stable key for the observed object and its base session. Pick a readable slug for a new object. For an existing object, use the directory whose `session.json` has the same object key. Preserve the working directory when handing over to another session.
+1. Choose a stable key for the observed object and its base session. Pick a readable slug for a new object. For an existing object, use the directory whose `session.json` has the same object key. Preserve the working directory when handing over to another session.
 2. Check access to the source and find any running watcher. Register one base session per object. Save the watcher ID after starting it. For a handover, stop the old watcher, save its checkpoint and release the owner with `stop`. The new session resumes from the saved checkpoint.
 3. Read the source and import the needed range with stable thread and message IDs. Include the verified source link if available. Group related threads into one topic. Add new messages from known threads to their existing topic. Source state changes and service events can update a known topic.
 4. Save the checkpoint after a successful import, confirmed queue delivery or user notification. Preserve the last confirmed checkpoint when a read or import is incomplete. On restart, read `session.json` and check for a live watcher before creating one. When observation ends, stop the watcher and record `stop`.

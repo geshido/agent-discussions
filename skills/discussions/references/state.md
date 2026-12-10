@@ -1,6 +1,6 @@
 # Discussion state
 
-State lives in the working directory of the agent handling the task or process.
+State lives under the directory where the base agent session started. Preserve the state directory when handing over an existing observation.
 
 ```text
 discussions/
@@ -28,7 +28,7 @@ Moving a topic preserves its ID, title, sources, messages and bindings. Archive 
 
 Install the whole skill at `~/.agents/skills/discussions`. To use another location, give Herdr and Pi an absolute `DISCUSSIONS_SKILL_DIR`. The CLI uses Node.js built-ins. Node.js 22.19+ must be on PATH on the machine with the working directory. Install `codex` on PATH for Codex forks, or the Pi extension for Pi forks.
 
-From the working directory, run `node <skill directory>/scripts/discussion-state.cjs <command>` and pass a single JSON object on stdin or as the next argument. Include `objectKey` for commands other than `catalog`, which accepts an empty object.
+Run `node <skill directory>/scripts/discussion-state.cjs <command>` from the directory specified in `SKILL.md`. The CLI uses `process.cwd()`, so set the shell tool's working directory explicitly. Pass a single JSON object on stdin or as the next argument. Include `objectKey` for commands other than `catalog`, which accepts an empty object.
 
 | Command | Other fields | Result |
 | --- | --- | --- |
